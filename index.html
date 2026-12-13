@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CHRISTMAS, WITH LOVE — A Little Gift From Phát to Đạt</title>
+
+  <!-- Google Fonts: Luxury Editorial Serifs & Clean Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & LUXURY PALETTE (2026 EDITORIAL DIRECTION)
+       ========================================================================== */
+    :root {
+      --emerald-deep: #06231D;
+      --emerald-rich: #0A362C;
+      --burgundy-deep: #6E1423;
+      --burgundy-rich: #8F1D32;
+      --gold-champagne: #DFC07A;
+      --gold-light: #F5E1A4;
+      --gold-glow: rgba(223, 192, 122, 0.45);
+      --ivory: #FAF6EE;
+      --ivory-muted: rgba(250, 246, 238, 0.78);
+      --midnight: #050807;
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--midnight);
+      color: var(--ivory);
+      font-family: var(--font-ui);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Luxury Radial Backdrop */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(143, 29, 50, 0.32) 0%, rgba(6, 35, 29, 0.48) 55%, #050807 100%);
+      transition: background 1.6s var(--ease-cinematic);
+    }
+
+    /* Subtle Film Grain Texture Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Master Fullscreen Canvas */
+    #master-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      touch-action: none;
+    }
+
+    /* ==========================================================================
+       PERSISTENT LUXURY HEADER & CONTROLS
+       ========================================================================== */
+    .hud-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(16px, env(safe-area-inset-top)) clamp(16px, 4vw, 40px) 12px;
+      pointer-events: none;
+    }
+
+    .brand-mark {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(0.76rem, 1.5vw, 0.94rem);
+      letter-spacing: 0.24em;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .brand-sub {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      color: rgba(250, 246, 238, 0.56);
+      text-transform: uppercase;
+    }
+
+    .hud-controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(6, 24, 19, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(223, 192, 122, 0.28);
+      color: var(--ivory);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-cinematic);
+    }
+
+    .hud-btn:hover {
+      border-color: var(--gold-champagne);
+      background: rgba(10, 54, 44, 0.85);
+      box-shadow: 0 0 18px rgba(223, 192, 122, 0.22);
+    }
+
+    .hud-btn.active {
+      border-color: var(--gold-champagne);
+      color: var(--gold-light);
+    }
+
+    .hud-btn.hidden-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+    }
+
+    .hud-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--gold-champagne);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TWO-ACT SCENES ARCHITECTURE
+       ========================================================================== */
+    .scenes-container {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 20px 32px;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      transition:
+        opacity 1.15s var(--ease-cinematic),
+        transform 1.25s var(--ease-cinematic),
+        visibility 1.15s;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    /* Editorial Typography Helpers */
+    .eyebrow {
+      font-family: var(--font-ui);
+      font-size: clamp(0.66rem, 1.3vw, 0.76rem);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .editorial-quote {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.8vw, 1.88rem);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ivory);
+      text-align: center;
+      max-width: 680px;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.42rem, 3.5vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+      text-align: center;
+      text-shadow: 0 4px 28px rgba(223, 192, 122, 0.25);
+    }
+
+    .hint-pill {
+      margin-top: 12px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(6, 24, 19, 0.62);
+      border: 1px solid rgba(223, 192, 122, 0.26);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: pulseSoft 3.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.76; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* ==========================================================================
+       SCENE 1: CHRISTMAS INTRO & 3D BURGUNDY VELVET GIFT BOX
+       ========================================================================== */
+    .intro-stack {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(18px, 3vh, 28px);
+      text-align: center;
+    }
+
+    .gift-stage {
+      perspective: 1100px;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      margin: 6px 0;
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(223, 192, 122, 0.36) 0%, rgba(143, 29, 50, 0.18) 45%, transparent 72%);
+      filter: blur(12px);
+      transition: transform 0.8s var(--ease-cinematic), opacity 0.8s;
+    }
+
+    .gift-stage:hover .gift-glow {
+      transform: scale(1.18);
+    }
+
+    .gift-box-3d {
+      position: relative;
+      width: 138px;
+      height: 126px;
+      transform-style: preserve-3d;
+      transform: rotateX(-14deg) rotateY(24deg);
+      transition: transform 0.9s var(--ease-cinematic);
+      animation: floatBox 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatBox {
+      0%, 100% { transform: rotateX(-14deg) rotateY(22deg) translateY(0px); }
+      50% { transform: rotateX(-11deg) rotateY(28deg) translateY(-8px); }
+    }
+
+    .gift-stage:hover .gift-box-3d {
+      animation-play-state: paused;
+      transform: rotateX(-10deg) rotateY(32deg) scale(1.05);
+    }
+
+    .box-body {
+      position: absolute;
+      bottom: 0;
+      left: 8px;
+      width: 122px;
+      height: 94px;
+      background: linear-gradient(145deg, #8F1D32 0%, #520D1A 100%);
+      border-radius: 6px;
+      border: 1px solid rgba(223, 192, 122, 0.38);
+      box-shadow:
+        0 24px 45px rgba(0, 0, 0, 0.78),
+        inset 0 0 24px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    /* Champagne Gold Vertical Satin Ribbon */
+    .box-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #B89446 0%, #F5E1A4 48%, #C9A352 100%);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Gold Seal Stamped P × Đ */
+    .box-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F5E1A4 0%, #DFC07A 58%, #9E7C32 100%);
+      border: 1.5px solid #FFF7DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #362304;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+
+    .box-lid {
+      position: absolute;
+      top: 6px;
+      left: 2px;
+      width: 134px;
+      height: 30px;
+      background: linear-gradient(145deg, #A3243B 0%, #61101F 100%);
+      border-radius: 6px;
+      border: 1px solid rgba(245, 225, 164, 0.48);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+      transform-origin: top center;
+      transition: transform 0.95s var(--ease-cinematic), opacity 0.85s;
+      z-index: 3;
+    }
+
+    .box-lid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #B89446 0%, #F5E1A4 50%, #C9A352 100%);
+    }
+
+    .box-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .bow-loop {
+      width: 31px;
+      height: 22px;
+      border-radius: 50% 50% 10% 50%;
+      border: 4px solid #DFC07A;
+      background: radial-gradient(circle at 30% 30%, rgba(245, 225, 164, 0.45), rgba(184, 148, 70, 0.2));
+      transform: rotate(-12deg);
+    }
+
+    .bow-loop.right {
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(12deg);
+    }
+
+    .gift-stage.opened .box-lid {
+      transform: translateY(-56px) rotateX(68deg) rotateZ(-12deg);
+      opacity: 0;
+    }
+
+    .gift-stage.opened .gift-glow {
+      transform: scale(2.8);
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       SCENE 2: THE TREE OF LOVE (GRAND FINALE EXPERIENCE)
+       ========================================================================== */
+    .tree-header-overlay {
+      position: absolute;
+      top: max(68px, calc(env(safe-area-inset-top) + 56px));
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      width: 92%;
+      max-width: 720px;
+      z-index: 15;
+    }
+
+    .tree-main-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.18rem, 2.6vw, 1.85rem);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--gold-light);
+      text-shadow: 0 4px 24px rgba(223, 192, 122, 0.28);
+    }
+
+    .tree-dedication {
+      margin-top: 4px;
+      font-family: var(--font-ui);
+      font-size: clamp(0.64rem, 1.2vw, 0.74rem);
+      letter-spacing: 0.22em;
+      color: rgba(250, 246, 238, 0.74);
+      text-transform: uppercase;
+    }
+
+    .tree-footer-dock {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 540px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .tree-wish-card {
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 20px;
+      background: rgba(6, 28, 22, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(223, 192, 122, 0.42);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.7), 0 0 30px rgba(223, 192, 122, 0.14);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.55s var(--ease-cinematic);
+      pointer-events: none;
+    }
+
+    .tree-wish-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .tree-wish-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      margin-bottom: 7px;
+    }
+
+    .tree-wish-text {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.12rem, 2.4vw, 1.38rem);
+      font-style: italic;
+      color: var(--ivory);
+      line-height: 1.48;
+    }
+
+    .tree-prompt-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(5, 8, 7, 0.64);
+      border: 1px solid rgba(223, 192, 122, 0.26);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .hud-btn span {
+        display: none;
+      }
+      .hud-btn {
+        padding: 9px;
+      }
+      .tree-header-overlay {
+        top: 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Emerald & Burgundy Gradient Backdrop -->
+  <div class="ambient-backdrop" id="ambient-backdrop"></div>
+  <div class="grain-overlay"></div>
+
+  <!-- Master Interactive 60fps Canvas (Snow, Bokeh, 3D Heart Tree & Light Bursts) -->
+  <canvas id="master-canvas"></canvas>
+
+  <!-- Persistent Luxury Header & Controls -->
+  <header class="hud-header">
+    <div class="brand-mark">
+      <div class="brand-title">CHRISTMAS, WITH LOVE</div>
+      <div class="brand-sub">A Little Gift From Phát To Đạt</div>
+    </div>
+
+    <div class="hud-controls">
+      <!-- Replay Gift Box Button (Visible in Scene 2) -->
+      <button class="hud-btn hidden-btn" id="btn-replay" title="Mở lại hộp quà">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12" />
+          <rect x="2" y="7" width="20" height="5" />
+          <line x1="12" y1="22" x2="12" y2="7" />
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+        </svg>
+        <span>Mở lại hộp quà</span>
+      </button>
+
+      <!-- Toggle Visual Effects / Motion -->
+      <button class="hud-btn active" id="btn-effects" title="Bật/tắt hiệu ứng ánh sáng">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1M7.7 16.3l-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1" />
+        </svg>
+        <span id="effects-label">Hiệu ứng</span>
+      </button>
+
+      <!-- Toggle Synthesized Music Box Audio (Never Autoplays) -->
+      <button class="hud-btn" id="btn-audio" title="Bật/tắt giai điệu hộp nhạc Giáng sinh">
+        <svg id="icon-audio-off" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <svg id="icon-audio-on" style="display:none" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <span id="audio-label">Âm nhạc</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Two-Act Experience Container -->
+  <main class="scenes-container">
+
+    <!-- ====================================================================
+         SCENE 1: CHRISTMAS INTRO
+         ==================================================================== -->
+    <section class="scene active" id="scene-0" aria-label="Christmas Intro">
+      <div class="intro-stack">
+        <div class="eyebrow">A Little Gift From Phát To Đạt</div>
+
+        <p class="editorial-quote">
+          “To someone who makes my world a little brighter.”
+        </p>
+
+        <!-- Interactive 3D Burgundy Velvet & Champagne Gold Gift Box -->
+        <div class="gift-stage" id="gift-box-trigger" role="button" tabindex="0" aria-label="Mở hộp quà Giáng sinh">
+          <div class="gift-glow"></div>
+          <div class="gift-box-3d">
+            <div class="box-lid">
+              <div class="box-bow">
+                <div class="bow-loop left"></div>
+                <div class="bow-loop right"></div>
+              </div>
+            </div>
+            <div class="box-body">
+              <div class="box-seal">P × Đ</div>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="display-heading">MERRY CHRISTMAS, ĐẠT.</h1>
+        <div class="hint-pill">Chạm vào hộp quà để mở</div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCENE 2: THE TREE OF LOVE (GRAND FINALE)
+         ==================================================================== -->
+    <section class="scene" id="scene-1" aria-label="The Tree of Love">
+      <div class="tree-header-overlay">
+        <h2 class="tree-main-title">THE TREE OF LOVE</h2>
+        <div class="tree-dedication">MERRY CHRISTMAS, TẤN ĐẠT — FROM PHÁT, WITH LOVE.</div>
+      </div>
+
+      <div class="tree-footer-dock">
+        <!-- Intimate Wish Card Revealed on Heart Tap -->
+        <div class="tree-wish-card" id="tree-wish-card">
+          <div class="tree-wish-meta">
+            <span>Lời chúc từ Phát</span>
+            <span>•</span>
+            <span id="wish-counter-badge">1 / 12 điều ước</span>
+          </div>
+          <div class="tree-wish-text" id="tree-wish-text">
+            “Mong anh luôn khỏe mạnh, bình an và có thật nhiều niềm vui.”
+          </div>
+        </div>
+
+        <div class="tree-prompt-pill" id="tree-prompt-pill">
+          Chạm vào từng trái tim trên cây thông để mở lời chúc từ Phát
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ==========================================================================
+     * CHRISTMAS, WITH LOVE — STREAMLINED TWO-ACT LUXURY EDITION
+     * Crafted exclusively for Tấn Đạt from Phát.
+     * ==========================================================================
+     */
+    (() => {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. STATE & ACCESSIBILITY PREFERENCES
+         ------------------------------------------------------------------------ */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const state = {
+        currentScene: 0,
+        effectsEnabled: !prefersReducedMotion,
+        audioEnabled: false,
+        pointer: {
+          x: 0,
+          y: 0,
+          normX: 0,
+          normY: 0,
+          isDragging: false,
+          lastX: 0,
+          dragMoved: false
+        },
+        treeRotationY: 0,
+        treeAngularVelocity: 0.0042,
+        treeTiltX: 0,
+        discoveredWishes: new Set(),
+        wishCursor: 0
+      };
+
+      /* ------------------------------------------------------------------------
+         2. PROCEDURAL AMBIENT MUSIC BOX (WEB AUDIO API — OFF BY DEFAULT)
+         ------------------------------------------------------------------------ */
+      class MusicBoxEngine {
+        constructor() {
+          this.ctx = null;
+          this.isPlaying = false;
+          this.step = 0;
+          this.intervalId = null;
+          // Gentle warm Christmas music box arpeggio in D Major / B Minor
+          this.notes = [
+            587.33, 659.25, 739.99, 880.00, 739.99, 659.25,
+            493.88, 587.33, 739.99, 987.77, 880.00, 739.99,
+            554.37, 659.25, 880.00, 1108.73, 880.00, 659.25,
+            587.33, 739.99, 880.00, 1174.66, 880.00, 739.99
+          ];
+        }
+
+        toggle() {
+          if (this.isPlaying) {
+            this.stop();
+            return false;
+          } else {
+            this.start();
+            return true;
+          }
+        }
+
+        start() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          this.isPlaying = true;
+          this.playNote(this.notes[this.step % this.notes.length], 0.055);
+          this.step++;
+          this.intervalId = setInterval(() => {
+            if (!this.isPlaying) return;
+            const freq = this.notes[this.step % this.notes.length];
+            this.playNote(freq, 0.05);
+            this.step++;
+          }, 560);
+        }
+
+        stop() {
+          this.isPlaying = false;
+          if (this.intervalId) {
+            clearInterval(this.intervalId);
+            this.intervalId = null;
+          }
+        }
+
+        playNote(freq, peakGain = 0.05) {
+          if (!this.ctx || !this.isPlaying) return;
+          const now = this.ctx.currentTime;
+
+          const osc = this.ctx.createOscillator();
+          const harmonic = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          harmonic.type = 'triangle';
+          harmonic.frequency.setValueAtTime(freq * 2, now);
+
+          const harmonicGain = this.ctx.createGain();
+          harmonicGain.gain.setValueAtTime(0.11, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+          osc.connect(gain);
+          harmonic.connect(harmonicGain);
+          harmonicGain.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          harmonic.start(now);
+          osc.stop(now + 2.15);
+          harmonic.stop(now + 2.15);
+        }
+
+        playChime() {
+          if (!this.isPlaying || !this.ctx) return;
+          [880, 1174.66, 1479.98].forEach((f, idx) => {
+            setTimeout(() => this.playNote(f, 0.045), idx * 90);
+          });
+        }
+      }
+
+      const musicBox = new MusicBoxEngine();
+
+      /* ------------------------------------------------------------------------
+         3. CURATED HEARTFELT WISHES FROM PHÁT TO TẤN ĐẠT
+         ------------------------------------------------------------------------ */
+      const curatedWishes = [
+        "Mong anh luôn khỏe mạnh, bình an và có thật nhiều niềm vui.",
+        "Mong mọi nỗ lực của anh đều được đền đáp xứng đáng.",
+        "Mong những mục tiêu và ước mơ anh đang theo đuổi sẽ từng bước trở thành hiện thực.",
+        "Mong anh luôn giữ được sự tự tin, bản lĩnh và nhiệt huyết của mình.",
+        "Mong những ngày mệt mỏi sẽ sớm qua đi, nhường chỗ cho những điều tốt đẹp hơn.",
+        "Mong anh luôn có đủ dũng khí để theo đuổi điều mình thực sự mong muốn.",
+        "Và mong rằng trên hành trình trưởng thành của anh, sẽ luôn thuận lợi, may mắn, đạt được những điều anh muốn.",
+        "Cảm ơn anh vì đã là một phần dịu dàng và ấm áp trong cuộc sống của em.",
+        "Mong anh đừng quên chăm sóc bản thân, đừng quá khắt khe với chính mình và hãy luôn tin tưởng vào con đường anh đã chọn.",
+        "Em chỉ mong sau tất cả những bộn bề của cuộc sống, chúng ta vẫn có nhau, vẫn thương nhau như những ngày đầu và cùng nhau đi qua thật nhiều mùa hạnh phúc. Vì điều em mong nhất là một đời bình yên có anh ở bên cạnh.",
+        "Mong anh có một tương lai thật rực rỡ. Mong những điều anh đang cố gắng hôm nay sẽ trở thành niềm tự hào của ngày mai.",
+        "Chúc chồng yêu một mùa Giáng sinh thật ấm áp. Thương anh, Phát."
+      ];
+
+      /* ------------------------------------------------------------------------
+         4. MASTER CANVAS: SNOW, GOLDEN BOKEH, 3D HEART TREE & LIGHT BURSTS
+         ------------------------------------------------------------------------ */
+      const canvas = document.getElementById('master-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let snowParticles = [];
+      let bokehParticles = [];
+      let burstParticles = [];
+      let treeHearts = [];
+      let treeOrnaments = [];
+      let projectedHeartsCache = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initSnowAndBokeh();
+        initTreeOfLove();
+      }
+
+      function initSnowAndBokeh() {
+        const snowCount = width < 600 ? 60 : 105;
+        snowParticles = Array.from({ length: snowCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.1 + 0.7,
+          vy: Math.random() * 0.65 + 0.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          alpha: Math.random() * 0.55 + 0.22,
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        const bokehCount = width < 600 ? 20 : 36;
+        bokehParticles = Array.from({ length: bokehCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 4.5 + 1.8,
+          vy: -(Math.random() * 0.35 + 0.1),
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.45 + 0.16,
+          pulseSpeed: Math.random() * 0.02 + 0.008,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      /* Build 3D Conical Christmas Tree composed of hundreds of rotating hearts */
+      function initTreeOfLove() {
+        treeHearts = [];
+        treeOrnaments = [];
+
+        const heartCount = width < 600 ? 250 : 370;
+        const palette = [
+          { fill: '#7A1C2E', glow: 'rgba(122, 28, 46, 0.58)' },     // Burgundy Red
+          { fill: '#9E243B', glow: 'rgba(158, 36, 59, 0.58)' },     // Deep Crimson
+          { fill: '#E5C47B', glow: 'rgba(229, 196, 123, 0.68)' },   // Champagne Gold
+          { fill: '#F3D999', glow: 'rgba(243, 217, 153, 0.76)' },   // Warm Gold Light
+          { fill: '#145243', glow: 'rgba(20, 82, 67, 0.5)' },       // Emerald Accent
+          { fill: '#FAF6F0', glow: 'rgba(250, 246, 240, 0.72)' }    // Ivory White Light
+        ];
+
+        for (let i = 0; i < heartCount; i++) {
+          const t = Math.pow(i / heartCount, 0.85);
+          const angle = i * 2.3999632; // Golden angle spiral
+          const radius = t * 1.0 + (Math.random() - 0.5) * 0.085;
+          const colorObj = palette[Math.floor(Math.random() * palette.length)];
+
+          treeHearts.push({
+            id: i,
+            t,
+            angle,
+            radius,
+            size: (Math.random() * 5.4 + 5.6) * (0.66 + t * 0.46),
+            color: colorObj.fill,
+            glow: colorObj.glow,
+            twinklePhase: Math.random() * Math.PI * 2,
+            twinkleSpeed: Math.random() * 0.035 + 0.015,
+            burstTimer: 0
+          });
+        }
+
+        // Subtle Twinkling Ornaments along the Tree
+        const ornamentCount = 28;
+        for (let j = 0; j < ornamentCount; j++) {
+          const t = 0.14 + (j / ornamentCount) * 0.8;
+          const angle = j * 1.88;
+          treeOrnaments.push({
+            t,
+            angle,
+            radius: t * 1.03,
+            r: Math.random() * 3.4 + 4.4,
+            isGold: j % 2 === 0
+          });
+        }
+      }
+
+      /* Draw crisp vector Heart path on Canvas */
+      function drawHeartShape(c, x, y, size, rotation = 0) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rotation);
+        c.beginPath();
+        const topCurveHeight = size * 0.3;
+        c.moveTo(0, topCurveHeight);
+        c.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        c.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.35, 0, size);
+        c.bezierCurveTo(0, (size + topCurveHeight) / 1.35, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        c.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+
+      /* Spawn Burst of Radiant Golden & Ivory Light Particles */
+      function spawnBurst(x, y, count = 30) {
+        if (!state.effectsEnabled) return;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 3.8 + 1.1;
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.55,
+            r: Math.random() * 2.7 + 1.2,
+            alpha: 1,
+            decay: Math.random() * 0.022 + 0.014,
+            isGold: Math.random() > 0.28
+          });
+        }
+      }
+
+      /* Render 3D Tree of Love (Scene 2 Finale) */
+      function renderTreeOfLove(time) {
+        const centerX = width * 0.5 + (state.effectsEnabled ? state.pointer.normX * 14 : 0);
+        const treeHeight = Math.min(height * 0.54, 450);
+        const treeBaseRadius = Math.min(width * 0.35, treeHeight * 0.45);
+        const topY = height * 0.47 - treeHeight * 0.45;
+
+        // Smooth inertia rotation & vertical tilt
+        if (!state.pointer.isDragging) {
+          const baseSpin = state.effectsEnabled ? 0.0042 : 0.0012;
+          const hoverBias = state.effectsEnabled ? state.pointer.normX * 0.005 : 0;
+          state.treeAngularVelocity += (baseSpin + hoverBias - state.treeAngularVelocity) * 0.05;
+        }
+        state.treeRotationY += state.treeAngularVelocity;
+
+        const targetTilt = state.effectsEnabled ? state.pointer.normY * 0.14 : 0;
+        state.treeTiltX += (targetTilt - state.treeTiltX) * 0.08;
+
+        // Volumetric Ambient Glow behind Tree
+        const auraGrad = ctx.createRadialGradient(
+          centerX,
+          topY + treeHeight * 0.52,
+          10,
+          centerX,
+          topY + treeHeight * 0.52,
+          treeBaseRadius * 1.55
+        );
+        auraGrad.addColorStop(0, 'rgba(229, 196, 123, 0.16)');
+        auraGrad.addColorStop(0.48, 'rgba(10, 54, 44, 0.2)');
+        auraGrad.addColorStop(1, 'rgba(5, 8, 7, 0)');
+        ctx.fillStyle = auraGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Soft Floor Shadow & Golden Reflection beneath Tree
+        ctx.save();
+        const floorY = topY + treeHeight + 18;
+        const floorGrad = ctx.createRadialGradient(centerX, floorY, 4, centerX, floorY, treeBaseRadius * 0.95);
+        floorGrad.addColorStop(0, 'rgba(229, 196, 123, 0.22)');
+        floorGrad.addColorStop(0.55, 'rgba(0, 0, 0, 0.52)');
+        floorGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = floorGrad;
+        ctx.beginPath();
+        ctx.ellipse(centerX, floorY, treeBaseRadius * 0.92, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Project 3D Coordinates for Painter's Depth Sorting
+        const renderList = [];
+
+        treeHearts.forEach((h) => {
+          const theta = h.angle + state.treeRotationY;
+          const r = h.radius * treeBaseRadius;
+          const x3d = Math.cos(theta) * r;
+          const z3d = Math.sin(theta) * r;
+          const y3d = h.t * treeHeight + z3d * state.treeTiltX;
+
+          const perspective = 660 / (660 + z3d);
+          const screenX = centerX + x3d * perspective;
+          const screenY = topY + y3d;
+          const scale = perspective * (0.72 + ((z3d + treeBaseRadius) / (2 * treeBaseRadius)) * 0.44);
+
+          renderList.push({
+            type: 'heart',
+            ref: h,
+            z: z3d,
+            x: screenX,
+            y: screenY,
+            scale
+          });
+        });
+
+        treeOrnaments.forEach((o) => {
+          const theta = o.angle + state.treeRotationY;
+          const r = o.radius * treeBaseRadius;
+          const x3d = Math.cos(theta) * r;
+          const z3d = Math.sin(theta) * r;
+          const y3d = o.t * treeHeight + z3d * state.treeTiltX;
+
+          const perspective = 660 / (660 + z3d);
+          renderList.push({
+            type: 'ornament',
+            ref: o,
+            z: z3d,
+            x: centerX + x3d * perspective,
+            y: topY + y3d,
+            scale: perspective
+          });
+        });
+
+        renderList.sort((a, b) => b.z - a.z);
+        projectedHeartsCache = [];
+
+        renderList.forEach((item) => {
+          if (item.type === 'heart') {
+            const h = item.ref;
+            if (h.burstTimer > 0) {
+              h.burstTimer = Math.max(0, h.burstTimer - 0.025);
+            }
+
+            const twinkle = state.effectsEnabled
+              ? 0.74 + 0.26 * Math.sin(time * h.twinkleSpeed + h.twinklePhase)
+              : 0.92;
+            const depthAlpha = item.z < 0 ? 0.97 : 0.46;
+            const burstScale = h.burstTimer > 0 ? 1 + Math.sin(h.burstTimer * Math.PI) * 0.85 : 1;
+            const finalSize = h.size * item.scale * burstScale;
+
+            ctx.save();
+            ctx.globalAlpha = twinkle * depthAlpha;
+            ctx.fillStyle = h.burstTimer > 0 ? '#FAF6F0' : h.color;
+
+            if (item.z < 12 && state.effectsEnabled) {
+              ctx.shadowColor = h.glow;
+              ctx.shadowBlur = 11;
+            }
+
+            const wobble = state.effectsEnabled ? Math.sin(time * 0.02 + h.id) * 0.16 : 0;
+            drawHeartShape(ctx, item.x, item.y - finalSize * 0.5, finalSize, wobble);
+            ctx.restore();
+
+            if (item.z < 45) {
+              projectedHeartsCache.push({
+                heart: h,
+                x: item.x,
+                y: item.y,
+                r: Math.max(finalSize * 1.45, 20)
+              });
+            }
+          } else {
+            const o = item.ref;
+            const rad = o.r * item.scale;
+            ctx.save();
+            ctx.globalAlpha = item.z < 0 ? 0.95 : 0.44;
+            const grad = ctx.createRadialGradient(item.x - rad * 0.3, item.y - rad * 0.3, rad * 0.1, item.x, item.y, rad);
+            if (o.isGold) {
+              grad.addColorStop(0, '#FFF9DF');
+              grad.addColorStop(0.5, '#E5C47B');
+              grad.addColorStop(1, '#785B12');
+            } else {
+              grad.addColorStop(0, '#D94E64');
+              grad.addColorStop(0.5, '#8F1D32');
+              grad.addColorStop(1, '#3B050D');
+            }
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(item.x, item.y, rad, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+
+        // Glowing 5-Pointed Golden Star at Apex with "P × Đ" Monogram
+        drawFivePointApexStar(centerX, topY - 15, time);
+      }
+
+      function drawFivePointApexStar(x, y, time) {
+        const pulse = state.effectsEnabled ? 1 + Math.sin(time * 0.04) * 0.06 : 1;
+        const outerR = 29 * pulse;
+        const innerR = 13.5 * pulse;
+
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Radiant Champagne Halo
+        const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, outerR * 2.5);
+        halo.addColorStop(0, 'rgba(245, 225, 164, 0.88)');
+        halo.addColorStop(0.45, 'rgba(223, 192, 122, 0.35)');
+        halo.addColorStop(1, 'rgba(223, 192, 122, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, outerR * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Classic 5-Pointed Luxury Star
+        ctx.beginPath();
+        const points = 5;
+        for (let i = 0; i < points * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const angle = (i * Math.PI) / points - Math.PI / 2;
+          const sx = Math.cos(angle) * r;
+          const sy = Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath();
+
+        const starGrad = ctx.createLinearGradient(-outerR, -outerR, outerR, outerR);
+        starGrad.addColorStop(0, '#FFFDF5');
+        starGrad.addColorStop(0.5, '#F5E1A4');
+        starGrad.addColorStop(1, '#C9A352');
+        ctx.fillStyle = starGrad;
+        ctx.shadowColor = 'rgba(245, 225, 164, 0.92)';
+        ctx.shadowBlur = 18;
+        ctx.fill();
+
+        // Delicate Serif Monogram "P × Đ" Glowing Inside
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#382405';
+        ctx.font = '700 9.5px "Cormorant Garamond", Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('P × Đ', 0, 1.5);
+
+        ctx.restore();
+      }
+
+      /* Main 60fps Animation Loop */
+      let frameTick = 0;
+      function animateMaster() {
+        frameTick++;
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Soft Falling Snow (Always gentle, scaled by effects toggle)
+        snowParticles.forEach((s) => {
+          const speedMult = state.effectsEnabled ? 1 : 0.35;
+          s.y += s.vy * speedMult;
+          s.x += (s.vx + Math.sin(frameTick * 0.012 + s.phase) * 0.22) * speedMult;
+          if (s.y > height + 5) { s.y = -5; s.x = Math.random() * width; }
+          if (s.x > width + 5) s.x = -5;
+          if (s.x < -5) s.x = width + 5;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(250, 246, 238, ${s.alpha})`;
+          ctx.fill();
+        });
+
+        // 2. Floating Champagne Gold Bokeh Motes
+        if (state.effectsEnabled) {
+          bokehParticles.forEach((b) => {
+            b.y += b.vy;
+            b.x += b.vx;
+            if (b.y < -10) { b.y = height + 10; b.x = Math.random() * width; }
+            const pulseAlpha = b.alpha * (0.65 + 0.35 * Math.sin(frameTick * b.pulseSpeed + b.phase));
+
+            const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 2.2);
+            grad.addColorStop(0, `rgba(245, 225, 164, ${pulseAlpha})`);
+            grad.addColorStop(1, 'rgba(223, 192, 122, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // 3. Scene 2: The 3D Tree of Love
+        if (state.currentScene === 1) {
+          renderTreeOfLove(frameTick);
+        }
+
+        // 4. Interactive Light Bursts
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const bp = burstParticles[i];
+          bp.x += bp.vx;
+          bp.y += bp.vy;
+          bp.vy += 0.03;
+          bp.alpha -= bp.decay;
+          if (bp.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = bp.alpha;
+          ctx.fillStyle = bp.isGold ? '#F5E1A4' : '#FAF6EE';
+          ctx.shadowColor = '#DFC07A';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(bp.x, bp.y, bp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animateMaster);
+      }
+
+      /* ------------------------------------------------------------------------
+         5. SCENE TRANSITIONS & INTERACTIONS
+         ------------------------------------------------------------------------ */
+      function goToScene(index) {
+        state.currentScene = index;
+
+        document.querySelectorAll('.scene').forEach((el, idx) => {
+          el.classList.toggle('active', idx === index);
+        });
+
+        const replayBtn = document.getElementById('btn-replay');
+        replayBtn.classList.toggle('hidden-btn', index !== 1);
+
+        const backdrop = document.getElementById('ambient-backdrop');
+        if (index === 0) {
+          backdrop.style.background =
+            'radial-gradient(circle at 50% 45%, rgba(143, 29, 50, 0.32) 0%, rgba(6, 35, 29, 0.48) 55%, #050807 100%)';
+        } else {
+          backdrop.style.background =
+            'radial-gradient(circle at 50% 48%, rgba(10, 54, 44, 0.52) 0%, rgba(6, 35, 29, 0.36) 45%, #050807 82%)';
+        }
+      }
+
+      function revealWishAt(x, y, heartObj = null) {
+        if (heartObj) {
+          heartObj.burstTimer = 1;
+        }
+        spawnBurst(x, y, 32);
+        musicBox.playChime();
+
+        const wishIdx = state.wishCursor % curatedWishes.length;
+        state.wishCursor++;
+        state.discoveredWishes.add(wishIdx);
+
+        document.getElementById('wish-counter-badge').textContent =
+          `${state.discoveredWishes.size} / ${curatedWishes.length} điều ước`;
+        document.getElementById('tree-wish-text').textContent = `“${curatedWishes[wishIdx]}”`;
+        document.getElementById('tree-wish-card').classList.add('visible');
+      }
+
+      function bindEvents() {
+        window.addEventListener('resize', resizeCanvas);
+
+        const updateNormalizedPointer = (clientX, clientY) => {
+          state.pointer.x = clientX;
+          state.pointer.y = clientY;
+          state.pointer.normX = (clientX / width - 0.5) * 2;
+          state.pointer.normY = (clientY / height - 0.5) * 2;
+        };
+
+        // Mouse & Touch Drag Inertia + Tilt on Canvas
+        canvas.addEventListener('pointerdown', (e) => {
+          state.pointer.isDragging = true;
+          state.pointer.lastX = e.clientX;
+          state.pointer.dragMoved = false;
+          updateNormalizedPointer(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (state.pointer.isDragging && state.currentScene === 1) {
+            const dx = e.clientX - state.pointer.lastX;
+            if (Math.abs(dx) > 3) state.pointer.dragMoved = true;
+            state.treeAngularVelocity = dx * 0.0045;
+            state.pointer.lastX = e.clientX;
+          }
+          updateNormalizedPointer(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('pointerup', (e) => {
+          const wasClick = state.pointer.isDragging && !state.pointer.dragMoved;
+          state.pointer.isDragging = false;
+
+          // If user tapped/clicked on Scene 2, check if they tapped a heart on the tree
+          if (wasClick && state.currentScene === 1) {
+            const rect = canvas.getBoundingClientRect();
+            const cx = e.clientX - rect.left;
+            const cy = e.clientY - rect.top;
+
+            let closest = null;
+            let minDist = 38;
+            for (const item of projectedHeartsCache) {
+              const d = Math.hypot(item.x - cx, item.y - cy);
+              if (d < minDist) {
+                minDist = d;
+                closest = item;
+              }
+            }
+
+            if (closest) {
+              revealWishAt(closest.x, closest.y, closest.heart);
+            }
+          }
+        });
+
+        // Scene 1: Open 3D Gift Box -> Transition to Scene 2
+        const giftTrigger = document.getElementById('gift-box-trigger');
+        const openGiftBox = () => {
+          if (giftTrigger.classList.contains('opened')) return;
+          giftTrigger.classList.add('opened');
+          const rect = giftTrigger.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 52);
+          musicBox.playChime();
+
+          setTimeout(() => {
+            goToScene(1);
+            setTimeout(() => giftTrigger.classList.remove('opened'), 900);
+          }, 900);
+        };
+
+        giftTrigger.addEventListener('click', openGiftBox);
+        giftTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openGiftBox();
+          }
+        });
+
+        // Replay Gift Box Button
+        document.getElementById('btn-replay').addEventListener('click', () => {
+          document.getElementById('tree-wish-card').classList.remove('visible');
+          goToScene(0);
+        });
+
+        // Toggle Visual Effects
+        const btnEffects = document.getElementById('btn-effects');
+        btnEffects.addEventListener('click', () => {
+          state.effectsEnabled = !state.effectsEnabled;
+          btnEffects.classList.toggle('active', state.effectsEnabled);
+        });
+
+        // Toggle Music Box Audio
+        const btnAudio = document.getElementById('btn-audio');
+        btnAudio.addEventListener('click', () => {
+          const active = musicBox.toggle();
+          state.audioEnabled = active;
+          btnAudio.classList.toggle('active', active);
+          document.getElementById('icon-audio-on').style.display = active ? 'block' : 'none';
+          document.getElementById('icon-audio-off').style.display = active ? 'none' : 'block';
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         6. BOOTSTRAP APPLICATION ON WINDOW LOAD
+         ------------------------------------------------------------------------ */
+      window.addEventListener('load', () => {
+        if (!state.effectsEnabled) {
+          document.getElementById('btn-effects').classList.remove('active');
+        }
+        resizeCanvas();
+        bindEvents();
+        goToScene(0);
+        animateMaster();
+      });
+    })();
+  </script>
+</body>
+</html>
